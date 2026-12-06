@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <head>
+      <head><meta name="clave-site-verification" content="kf69a8g1o4kzyvp7zyob" />
         {/* Marks scripting as available, so the scroll-reveal rules only
             hide content when JS can bring it back. */}
         <script
