@@ -10,6 +10,7 @@ import achievements from '@/data/achievements'
 import SpotlightGrid from '@/components/SpotlightGrid'
 import ContributionsGraph from '@/components/ContributionsGraph'
 import SocialIcons from '@/components/SocialIcons'
+import SectionArt from '@/components/SectionArt'
 
 const statusBadge: Record<NonNullable<(typeof publications)[number]['status']>, string> = {
   published: 'published',
@@ -26,7 +27,8 @@ const monthYear = (iso: string) => {
 export default function Home() {
   return (
     <>
-      <header className="hero" id="about">
+      <header className="hero" id="about" data-par="0.92">
+        <SectionArt variant="constellation" />
         <div className="stage-inner">
           <span className="hero-roles">
             Computer Vision &amp; RAG
@@ -36,9 +38,16 @@ export default function Home() {
           <h1>{about.name}</h1>
           <p className="stage-lead">
             I&rsquo;m a Computer Science undergraduate at Amrita Vishwa Vidyapeetham, building{' '}
-            <em className="hl">accessible AI</em> and multi-objective optimisation systems &mdash;
-            surround-view computer vision, RAG kiosks that adapt to how a user reads, and genetic
-            algorithms that solve urban problems with four competing objectives at once.
+            <em className="hl">accessible AI</em> and optimisation systems.
+          </p>
+          <p className="stage-lead">
+            My work covers surround view computer vision, RAG kiosks that adapt to how a user
+            reads, and genetic algorithms that solve urban problems with four competing objectives
+            at once.
+          </p>
+          <p className="stage-lead hero-note">
+            I&rsquo;m in my third year at Amrita Bengaluru. Scroll below to know more about me and
+            my projects.
           </p>
           <p className="links">
             <a className="primary" href="/resume/Lohitaksha_Patary_RESUME.pdf" download>
@@ -85,7 +94,8 @@ export default function Home() {
 
       <main>
         {/* ------------------------------------------------------------- */}
-        <section className="stage section reveal" id="experience">
+        <section className="stage section reveal" id="experience" data-par="0.8">
+          <SectionArt variant="network" />
           <div className="stage-inner">
             <div className="section-head">
               <h2>Experience</h2>
@@ -126,7 +136,8 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------- */}
-        <section className="stage section reveal" id="projects">
+        <section className="stage section reveal" id="projects" data-par="0.62">
+          <SectionArt variant="grid" />
           <div className="stage-inner">
             <div className="section-head">
               <h2>Projects</h2>
@@ -193,7 +204,8 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------- */}
-        <section className="stage section reveal" id="opensource">
+        <section className="stage section reveal" id="opensource" data-par="0.5">
+          <SectionArt variant="matrix" />
           <div className="stage-inner">
             <div className="section-head">
               <h2>GitHub</h2>
@@ -244,7 +256,8 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------- */}
-        <section className="stage section reveal" id="publications">
+        <section className="stage section reveal" id="publications" data-par="0.7">
+          <SectionArt variant="pareto" />
           <div className="stage-inner">
             <div className="section-head">
               <h2>Research</h2>
@@ -290,7 +303,8 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------- */}
-        <section className="stage section reveal" id="achievements">
+        <section className="stage section reveal" id="achievements" data-par="0.58">
+          <SectionArt variant="spark" />
           <div className="stage-inner">
             <div className="section-head">
               <h2>Achievements</h2>
@@ -310,7 +324,8 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------- */}
-        <section className="stage section reveal" id="certificates">
+        <section className="stage section reveal" id="certificates" data-par="0.66">
+          <SectionArt variant="seal" />
           <div className="stage-inner">
             <div className="section-head">
               <h2>Certificates</h2>
@@ -346,7 +361,8 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------- */}
-        <section className="stage section reveal" id="blogs">
+        <section className="stage section reveal" id="blogs" data-par="0.46">
+          <SectionArt variant="lines" />
           <div className="stage-inner">
             <div className="section-head">
               <h2>Blogs</h2>

@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/Nav'
 import Reveal, { HashScroll } from '@/components/Reveal'
+import ScrollRig from '@/components/ScrollRig'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const instrumentSerif = Instrument_Serif({
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Lohitaksha Patary',
   description:
-    'Computer Science undergraduate at Amrita Vishwa Vidyapeetham. Computer vision, RAG and accessibility AI, blockchain supply chains, and multi-objective optimisation research. Published on DZone.',
+    'Computer Science undergraduate at Amrita Vishwa Vidyapeetham. Computer vision, RAG and accessibility AI, blockchain supply chains, and optimisation research. Published on DZone.',
   keywords: [
     'Lohitaksha Patary',
     'machine learning',
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     siteName: 'Lohitaksha Patary',
     title: 'Lohitaksha Patary — Computer Vision, RAG & Optimisation Research',
     description:
-      'Computer Science undergraduate building accessible AI, blockchain supply chains, and multi-objective optimisation research. Published on DZone.',
+      'Computer Science undergraduate building accessible AI, blockchain supply chains, and optimisation research. Published on DZone.',
   },
   twitter: {
     card: 'summary_large_image',
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Reveal />
         <HashScroll />
+        <ScrollRig />
       </body>
     </html>
   )

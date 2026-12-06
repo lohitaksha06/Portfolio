@@ -669,6 +669,10 @@ section[id],
     scale: 0.96;
 }
 
+.hero-note {
+    color: var(--text-faint);
+}
+
 .hero-contact {
     margin-top: 24px !important;
 }
@@ -912,6 +916,118 @@ html.js .reveal.in {
     opacity: 1;
     filter: none;
     transform: none;
+}
+
+/* ==========================================================================
+   Scroll-weighted parallax
+
+   Each section carries data-par="<weight>". The ScrollRig writes two custom
+   properties on it and nothing else:
+
+     --par    centred progress, -1 to 1
+     --prog   raw progress, 0 to 1
+     --pw     the drift distance in px, weight x 100
+
+   Every rule below consumes those properties through a transform or a
+   scale, so a frame of scroll can never dirty layout.
+   ========================================================================== */
+.par-art {
+    position: absolute;
+    top: 4%;
+    left: 0;
+    right: 0;
+    height: 460px;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--accent);
+    opacity: 0.1;
+    transform: translate3d(0, calc(var(--par, 0) * var(--pw, 0px)), 0);
+    will-change: transform;
+}
+/* A fixed-size panel, not a full-bleed fill. The viewBox maps to it at
+   roughly 1:1, so every motif reads as drawn. A stretched panel would
+   slice a 400-unit viewBox to 3x and turn the grid into stray blobs. */
+.par-art svg {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: max(-30px, calc(50% - var(--wrap) / 2 - 20px));
+    width: 320px;
+    height: 460px;
+}
+
+/* The hero has no rail, so its panel sits in the right gutter instead,
+   clear of the name and the lead. The mask keeps its inner edge off the
+   text even when the lead runs long. */
+.hero .par-art {
+    top: 0;
+    height: 620px;
+    opacity: 0.07;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 24%);
+}
+.hero .par-art svg {
+    left: auto;
+    right: max(-40px, calc(50% - var(--wrap) / 2 - 20px));
+    width: 560px;
+    height: 620px;
+}
+
+/* Content sits above the art layer. z-index 0 on the art is deliberate:
+   the section itself is not a stacking context, so a negative z-index
+   here would fall behind the page ground. */
+.section > .stage-inner,
+.hero > .stage-inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* The rail rule. Added by the rig to every section head, so a new section
+   gets one by carrying data-par and nothing else. */
+.par-rule {
+    display: block;
+    width: 1px;
+    height: 44px;
+    margin-top: 16px;
+    background: var(--hairline);
+    overflow: hidden;
+    transform: translate3d(0, calc(var(--par, 0) * 14px), 0);
+}
+.par-rule i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(var(--prog, 0));
+    transform-origin: top;
+}
+
+/* Below the rail breakpoint the head is not sticky and a vertical rule
+   under it reads as an orphan, so the whole layer steps aside. The art
+   stays, washed out to a faint full-bleed field behind the content. */
+@media (max-width: 860px) {
+    .par-rule {
+        display: none;
+    }
+    /* There is no rail on a narrow screen, so the panel centres itself and
+       washes out. The hero selectors are named here too, because they are
+       the more specific pair and would otherwise survive. */
+    .par-art,
+    .hero .par-art {
+        top: 0;
+        height: 420px;
+        opacity: 0.05;
+        -webkit-mask-image: radial-gradient(closest-side at 50% 30%, #000 0%, transparent 100%);
+        mask-image: radial-gradient(closest-side at 50% 30%, #000 0%, transparent 100%);
+    }
+    .par-art svg,
+    .hero .par-art svg {
+        left: 50%;
+        right: auto;
+        width: 420px;
+        height: 420px;
+        transform: translateX(-50%);
+    }
 }
 
 /* ==========================================================================
@@ -1356,6 +1472,13 @@ html.js .gh-graph.shown .gh-cal rect {
     }
     .hero .stage-inner > * {
         animation: none;
+    }
+    /* The rig does not run at all under reduced motion, so these two
+       properties are never set. Drop the layers here as well, so a track
+       that slips through leaves nothing behind. */
+    .par-art,
+    .par-rule {
+        display: none;
     }
     *,
     *::before,
