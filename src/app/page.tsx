@@ -40,11 +40,6 @@ export default function Home() {
             I&rsquo;m a Computer Science undergraduate at Amrita Vishwa Vidyapeetham, building{' '}
             <em className="hl">accessible AI</em> and optimisation systems.
           </p>
-          <p className="stage-lead">
-            My work covers surround view computer vision, RAG kiosks that adapt to how a user
-            reads, and genetic algorithms that solve urban problems with four competing objectives
-            at once.
-          </p>
           <p className="stage-lead hero-note">
             I&rsquo;m in my third year at Amrita Bengaluru. Scroll below to know more about me and
             my projects.

@@ -5,7 +5,7 @@ export const about = {
   email: 'patarylohitaksha06@gmail.com',
   location: 'Bengaluru, India',
   bio: [
-    `I am a Computer Science undergraduate at Amrita Vishwa Vidyapeetham. I build accessible AI and optimisation systems. My work covers computer vision, RAG kiosks, and genetic algorithms that solve urban problems with competing objectives.`,
+    `I am a Computer Science undergraduate at Amrita Vishwa Vidyapeetham. I build accessible AI and optimisation systems.`,
     `I am a Computer Vision Intern at Cellium Networks. I stitch camera feeds into surround view perception and add YOLO detection. I built the Granite Accessible Assistant during the IBM SkillsBuild AI internship. It is a RAG kiosk for users with visual, auditory, and cognitive disabilities. I lead cloud workshops for GDG Amrita.`,
     `My research is published on DZone. I build blockchain supply chain trackers, LLM pipelines, and an AI audio editor that runs on prompts.`,
     `I hold a Trinity College London Grade 5 certification in Piano. I compose music, and I build technology that serves people.`,
